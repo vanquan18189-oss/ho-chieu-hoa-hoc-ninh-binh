@@ -12,9 +12,10 @@ import {
 } from 'lucide-react';
 import { RevealSection } from '../components/RevealSection';
 import { HeroSlider } from '../components/HeroSlider';
+import { QrModal } from '../components/QrModal';
 import { StationArtwork } from '../components/StationArtwork';
 import { CLUSTERS, STATIONS } from '../data/stations';
-import type { ClusterId, PassportProgress, StationPassportRecord } from '../types/station';
+import type { ClusterId, PassportProgress, Station, StationPassportRecord } from '../types/station';
 
 interface HomePageProps {
   progress: PassportProgress;
@@ -30,6 +31,7 @@ export function HomePage({
   getStationRecord,
 }: HomePageProps) {
   const [selectedCluster, setSelectedCluster] = useState<'all' | ClusterId>('all');
+  const [qrStation, setQrStation] = useState<Station | null>(null);
 
   const progressPercent = Math.min(
     100,
@@ -184,10 +186,9 @@ export function HomePage({
                     const isStamped = record.stamped;
 
                     return (
-                      <a
+                      <article
                         key={station.id}
-                        href={`#/tram/${station.code}`}
-                        className={`group flex flex-col overflow-hidden rounded-[16px] bg-[var(--surface-50)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#C9962E]/70 hover:shadow-[0_14px_32px_rgba(11,61,58,0.16)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-500)] ${
+                        className={`group relative flex flex-col overflow-hidden rounded-[16px] bg-[var(--surface-50)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#C9962E]/70 hover:shadow-[0_14px_32px_rgba(11,61,58,0.16)] focus-within:ring-2 focus-within:ring-[var(--accent-500)] ${
                           isStamped
                             ? 'border border-[var(--line)]'
                             : 'border border-dashed border-[#CBBF9F]'
@@ -198,7 +199,7 @@ export function HomePage({
                           <StationArtwork station={station} className="h-full w-full" />
 
                           {/* Top overlay row: QR Code & Stamp status */}
-                          <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+                          <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#0B3D3A]/88 px-2.5 py-1 text-xs md:text-[13px] font-semibold tracking-wide text-[#FBF8F1] tabular-nums backdrop-blur-sm">
                               <QrCode className="h-3.5 w-3.5 text-[#C9962E]" aria-hidden="true" />
                               <span>QR {station.code}</span>
@@ -232,7 +233,12 @@ export function HomePage({
                             </p>
 
                             <h3 className="mt-1 font-display text-lg font-bold text-[var(--ink-900)] transition-colors group-hover:text-[var(--primary-900)]">
-                              {station.title}
+                              <a
+                                href={`#/tram/${station.code}`}
+                                className="after:absolute after:inset-0 after:z-0 focus-visible:outline-none"
+                              >
+                                {station.title}
+                              </a>
                             </h3>
 
                             <p className="mt-2 flex items-start gap-1.5 text-xs md:text-[13px] font-semibold leading-relaxed text-[var(--ink-600)]">
@@ -244,17 +250,32 @@ export function HomePage({
                             </p>
                           </div>
 
-                          <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-3 text-xs md:text-[13px] font-semibold">
+                          <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line)] pt-3 text-xs md:text-[13px] font-semibold">
                             <span className="tabular-nums text-[var(--accent-700)]">
                               {record.bestScore > 0 ? `${record.bestScore}/30 điểm` : 'Tối đa 30 điểm'}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-[var(--primary-600)] transition-transform duration-300 ease-out group-hover:translate-x-1">
-                              <span>Khám phá</span>
-                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </span>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  setQrStation(station);
+                                }}
+                                aria-label={`Mở mã QR và liên kết chia sẻ Trạm QR ${station.code}`}
+                                title="Mã QR & chia sẻ trạm"
+                                className="relative z-10 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#E3DAC3] bg-[#FBF8F1] text-[#0B3D3A] shadow-xs transition-all duration-200 hover:border-[#C9962E] hover:bg-[#F3EDDD] active:scale-[0.94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E]"
+                              >
+                                <QrCode className="h-4 w-4" aria-hidden="true" />
+                              </button>
+                              <span className="inline-flex items-center gap-1 text-[var(--primary-600)] transition-transform duration-300 ease-out group-hover:translate-x-1">
+                                <span>Khám phá</span>
+                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </a>
+                      </article>
                     );
                   })}
                 </div>
@@ -315,6 +336,14 @@ export function HomePage({
           </div>
         </RevealSection>
       </div>
+
+      <QrModal
+        isOpen={qrStation !== null}
+        onClose={() => setQrStation(null)}
+        stationCode={qrStation?.code ?? ''}
+        stationTitle={qrStation?.title ?? ''}
+        stationAddress={qrStation?.address}
+      />
     </div>
   );
 }
