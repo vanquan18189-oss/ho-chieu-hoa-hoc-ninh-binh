@@ -225,6 +225,56 @@
   animation: page-fade-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Hero Slider: GPU-composited Ken Burns (transform) & Crossfade (opacity) */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.hero-ken-burns-active {
+  animation: hero-ken-burns 7.2s ease-out forwards;
+  will-change: transform;
+}
+
+.hero-ken-burns-infinite {
+  animation: hero-ken-burns 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-ken-burns-paused {
+  animation-play-state: paused !important;
+}
+
+.hero-slide-fade {
+  transition-property: opacity;
+  transition-duration: 1200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+@keyframes hero-dot-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-dot-progress {
+  transform-origin: left center;
+  animation: hero-dot-progress 6000ms linear forwards;
+  will-change: transform;
+}
+
+.hero-dot-progress-paused {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -233,5 +283,17 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .hero-ken-burns-active,
+  .hero-ken-burns-infinite {
+    animation: none !important;
+    transform: scale(1) !important;
+  }
+  .hero-dot-progress {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+  .hero-slide-fade {
+    transition-duration: 1200ms !important;
   }
 }

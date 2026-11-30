@@ -1390,6 +1390,7 @@ export function StationPage({
         onClose={() => setIsQrModalOpen(false)}
         stationCode={station.code}
         stationTitle={station.title}
+        stationAddress={station.address}
       />
 
       {/* Lightbox phóng to ảnh Infographic toàn màn hình */}

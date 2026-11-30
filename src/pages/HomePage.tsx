@@ -11,8 +11,9 @@ import {
   Users,
 } from 'lucide-react';
 import { RevealSection } from '../components/RevealSection';
+import { HeroSlider } from '../components/HeroSlider';
 import { StationArtwork } from '../components/StationArtwork';
-import { CLUSTERS, HERO_TRANG_AN_IMAGE, STATIONS } from '../data/stations';
+import { CLUSTERS, STATIONS } from '../data/stations';
 import type { ClusterId, PassportProgress, StationPassportRecord } from '../types/station';
 
 interface HomePageProps {
@@ -29,7 +30,6 @@ export function HomePage({
   getStationRecord,
 }: HomePageProps) {
   const [selectedCluster, setSelectedCluster] = useState<'all' | ClusterId>('all');
-  const [heroImageFailed, setHeroImageFailed] = useState(false);
 
   const progressPercent = Math.min(
     100,
@@ -50,92 +50,8 @@ export function HomePage({
 
   return (
     <div className="pb-24 md:pb-16">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[var(--primary-900)] text-[var(--surface-50)]">
-        {!heroImageFailed && (
-          <img
-            src={HERO_TRANG_AN_IMAGE}
-            alt="Phong cảnh danh thắng Tràng An tỉnh Ninh Bình"
-            referrerPolicy="no-referrer"
-            onError={() => setHeroImageFailed(true)}
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-center"
-          />
-        )}
-
-        {/* Deep emerald-teal heritage gradient overlay */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(11, 61, 58, 0.90) 0%, rgba(17, 94, 86, 0.80) 55%, rgba(11, 61, 58, 0.92) 100%)',
-          }}
-        />
-
-        {/* Subtle geometric-molecular pattern at 6% opacity */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <pattern
-              id="hero-hex-heritage"
-              width="64"
-              height="56"
-              patternUnits="userSpaceOnUse"
-            >
-              <polygon
-                points="32,2 60,16 60,40 32,54 4,40 4,16"
-                fill="none"
-                stroke="#FBF8F1"
-                strokeWidth="1.2"
-              />
-              <circle cx="32" cy="28" r="3" fill="#C9962E" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hero-hex-heritage)" />
-        </svg>
-
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="max-w-4xl">
-            <h1 className="font-display text-[23px] min-[375px]:text-[26px] sm:text-[34px] md:text-[42px] lg:text-5xl font-bold leading-[1.2] tracking-tight text-[#FBF8F1]">
-              <span className="block sm:whitespace-nowrap">
-                HỘ CHIẾU DU LỊCH <span className="whitespace-nowrap">HÓA HỌC</span>
-              </span>{' '}
-              <span className="mt-1.5 block whitespace-nowrap">TỈNH NINH BÌNH</span>
-            </h1>
-
-            <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-[#F3EDDD]">
-              Khám phá di sản – Giải mã hóa học – Kết nối tri thức.
-            </p>
-
-            <p className="mt-3 max-w-2xl text-[15px] md:text-base leading-relaxed text-[#DCEFEA]/90">
-              Hành trình liên kết 12 điểm đến thiên nhiên, danh thắng và làng nghề truyền thống
-              trên địa bàn tỉnh Ninh Bình qua lăng kính khoa học hóa học hiện đại.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
-                type="button"
-                onClick={handleStartJourney}
-                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-[#C9962E] px-6 py-3 text-sm font-bold whitespace-nowrap text-[#0B3D3A] shadow-sm transition-all duration-300 ease-out hover:bg-[#d8a53d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBF8F1] sm:text-base"
-              >
-                <span>Bắt đầu hành trình</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-
-              <a
-                href="#/ho-chieu"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[#FBF8F1]/45 bg-[#0B3D3A]/40 px-6 py-3 text-sm font-semibold whitespace-nowrap text-[#FBF8F1] backdrop-blur-sm transition-all duration-300 ease-out hover:bg-[#FBF8F1]/12 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E] sm:text-base"
-              >
-                <Stamp className="h-4 w-4 text-[#F6EBCB]" aria-hidden="true" />
-                <span>Mở Hộ chiếu</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero Slider Section */}
+      <HeroSlider onStartJourney={handleStartJourney} />
 
       {/* Main Content Container */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
