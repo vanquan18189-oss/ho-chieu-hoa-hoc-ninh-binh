@@ -5,7 +5,6 @@ import {
   Award,
   CheckCircle2,
   CircleDashed,
-  FlaskConical,
   MapPin,
   QrCode,
   Stamp,
@@ -99,14 +98,12 @@ export function HomePage({
         </svg>
 
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="max-w-3xl">
-            <p className="mb-4 flex items-center gap-2 text-xs md:text-[13px] font-semibold tracking-[0.14em] text-[#F6EBCB] uppercase">
-              <FlaskConical className="h-4 w-4 text-[var(--accent-500)]" aria-hidden="true" />
-              <span>Dự án STEM cấp Quốc gia · Tỉnh Ninh Bình</span>
-            </p>
-
-            <h1 className="font-display text-3xl md:text-5xl font-bold leading-tight tracking-tight text-[#FBF8F1] text-balance">
-              HỘ CHIẾU DU LỊCH HÓA HỌC TỈNH NINH BÌNH
+          <div className="max-w-4xl">
+            <h1 className="font-display text-[23px] min-[375px]:text-[26px] sm:text-[34px] md:text-[42px] lg:text-5xl font-bold leading-[1.2] tracking-tight text-[#FBF8F1]">
+              <span className="block sm:whitespace-nowrap">
+                HỘ CHIẾU DU LỊCH <span className="whitespace-nowrap">HÓA HỌC</span>
+              </span>{' '}
+              <span className="mt-1.5 block whitespace-nowrap">TỈNH NINH BÌNH</span>
             </h1>
 
             <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-[#F3EDDD]">
