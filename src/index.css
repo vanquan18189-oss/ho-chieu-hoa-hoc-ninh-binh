@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  --primary-900: #0B3D3A;
+  --primary-600: #137A6F;
+  --primary-100: #DCEFEA;
+
+  --accent-500: #C9962E;
+  --accent-700: #8A6414;
+  --accent-100: #F6EBCB;
+
+  --surface-50: #FBF8F1;
+  --surface-100: #F3EDDD;
+
+  --ink-900: #17262B;
+  --ink-600: #4A5B60;
+  --line: #E3DAC3;
+
+  --cluster-1: #137A6F;
+  --cluster-1-tint: rgba(19, 122, 111, 0.1);
+  --cluster-2: #B07A1C;
+  --cluster-2-tint: rgba(176, 122, 28, 0.1);
+  --cluster-3: #1F6F8B;
+  --cluster-3-tint: rgba(31, 111, 139, 0.1);
+
+  --status-success: #2E8B57;
+  --status-success-bg: #E4F4EA;
+  --status-error: #C2553A;
+  --status-error-bg: #FBE9E3;
+  --status-locked-border: #CBBF9F;
+  --status-locked-icon: #A99C7A;
+
+  --shadow-heritage: 0 8px 24px rgba(11, 61, 58, 0.1);
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-50);
+    color: var(--ink-900);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--surface-50);
+    color: var(--ink-900);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.shadow-heritage {
+  box-shadow: var(--shadow-heritage);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Flip Card utilities for CHEM-FLIP */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.flip-transition {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-transition-650 {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Passport Stamp Animation (slams down from scale 1.6 to 1 with -4deg settle) */
+@keyframes stamp-impress {
+  0% {
+    opacity: 0;
+    transform: scale(1.6) rotate(-10deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-3deg);
+  }
+  80% {
+    transform: scale(1.03) rotate(-4.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+
+.animate-stamp-impress {
+  animation: stamp-impress 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stamp-seal-6 {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-4deg);
+  }
+  80% {
+    transform: scale(1.03) rotate(-7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.animate-stamp-seal-6 {
+  animation: stamp-seal-6 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 60fps CHEM-QUIZ Micro-interactions */
+@keyframes quiz-correct-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-quiz-correct {
+  animation: quiz-correct-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes quiz-wrong-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-quiz-shake {
+  animation: quiz-wrong-shake 0.3s ease-in-out forwards;
+}
+
+@keyframes quiz-float-points {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(1.04);
+  }
+}
+
+.animate-quiz-float-points {
+  animation: quiz-float-points 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes quiz-explain-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-quiz-explain {
+  animation: quiz-explain-reveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+/* Smooth 60fps route & card fade-in (compositor properties only) */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-fade-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

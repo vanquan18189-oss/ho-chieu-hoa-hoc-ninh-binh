@@ -1,0 +1,6 @@
+{
+  "name": "HỘ CHIẾU DU LỊCH HÓA HỌC TỈNH NINH BÌNH",
+  "description": "Khám phá di sản – Giải mã hóa học – Kết nối tri thức. Web app STEM cấp Quốc gia kết nối 12 trạm di sản hóa học tỉnh Ninh Bình.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
