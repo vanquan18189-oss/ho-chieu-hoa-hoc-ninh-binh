@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, CheckCircle2, CircleDashed, RotateCcw, Stamp } from 'lucide-react';
+import { QrDocxDownloadButton } from '../components/QrDocxDownloadButton';
 import { STATIONS } from '../data/stations';
 import type { PassportProgress, StationPassportRecord } from '../types/station';
 
@@ -38,39 +39,43 @@ export function PassportPage({
           <span>Quay lại Trang chủ</span>
         </a>
 
-        {!confirmReset ? (
-          <button
-            type="button"
-            onClick={() => setConfirmReset(true)}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[12px] border border-[var(--line)] bg-[var(--surface-50)] px-4 py-2 text-sm font-semibold text-[var(--ink-600)] transition-all duration-300 ease-out hover:border-[#C2553A] hover:text-[#C2553A] active:scale-[0.98]"
-          >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            <span>Đặt lại hộ chiếu</span>
-          </button>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2 rounded-[12px] border border-[#C2553A]/35 bg-[#FBE9E3] px-3 py-1.5">
-            <span className="text-xs font-semibold text-[#C2553A]">
-              Xóa toàn bộ điểm và dấu trạm?
-            </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <QrDocxDownloadButton tooltipAlign="right" />
+
+          {!confirmReset ? (
             <button
               type="button"
-              onClick={() => {
-                onResetPassport();
-                setConfirmReset(false);
-              }}
-              className="cursor-pointer rounded-[8px] bg-[#C2553A] px-3 py-1.5 text-xs font-bold text-white transition-all duration-300 ease-out active:scale-[0.98]"
+              onClick={() => setConfirmReset(true)}
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[12px] border border-[var(--line)] bg-[var(--surface-50)] px-4 py-2 text-sm font-semibold text-[var(--ink-600)] transition-all duration-300 ease-out hover:border-[#C2553A] hover:text-[#C2553A] active:scale-[0.98]"
             >
-              Xác nhận
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <span>Đặt lại hộ chiếu</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setConfirmReset(false)}
-              className="cursor-pointer rounded-[8px] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-900)] transition-all duration-300 ease-out active:scale-[0.98]"
-            >
-              Hủy
-            </button>
-          </div>
-        )}
+          ) : (
+            <div className="flex flex-wrap items-center gap-2 rounded-[12px] border border-[#C2553A]/35 bg-[#FBE9E3] px-3 py-1.5">
+              <span className="text-xs font-semibold text-[#C2553A]">
+                Xóa toàn bộ điểm và dấu trạm?
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  onResetPassport();
+                  setConfirmReset(false);
+                }}
+                className="cursor-pointer rounded-[8px] bg-[#C2553A] px-3 py-1.5 text-xs font-bold text-white transition-all duration-300 ease-out active:scale-[0.98]"
+              >
+                Xác nhận
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="cursor-pointer rounded-[8px] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-900)] transition-all duration-300 ease-out active:scale-[0.98]"
+              >
+                Hủy
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       <section className="rounded-[16px] border border-[var(--line)] bg-[var(--surface-50)] p-6 shadow-heritage sm:p-8">

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { RevealSection } from '../components/RevealSection';
 import { HeroSlider } from '../components/HeroSlider';
+import { QrDocxDownloadButton } from '../components/QrDocxDownloadButton';
 import { QrModal } from '../components/QrModal';
 import { StationArtwork } from '../components/StationArtwork';
 import { CLUSTERS, STATIONS } from '../data/stations';
@@ -102,37 +103,41 @@ export function HomePage({
               </div>
             </div>
 
-            {/* Functional Cluster Filter Tabs */}
-            <div
-              role="group"
-              aria-label="Lọc theo cụm chuyên đề"
-              className="flex flex-wrap items-center gap-1.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface-100)] p-1.5"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedCluster('all')}
-                className={`min-h-[38px] cursor-pointer rounded-[9px] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-300 ease-out active:scale-[0.98] sm:text-sm ${
-                  selectedCluster === 'all'
-                    ? 'bg-[var(--primary-900)] text-[var(--surface-50)]'
-                    : 'text-[var(--ink-600)] hover:text-[var(--ink-900)]'
-                }`}
+            {/* Functional Cluster Filter Tabs + Compact QR Sheet Export */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div
+                role="group"
+                aria-label="Lọc theo cụm chuyên đề"
+                className="flex flex-wrap items-center gap-1.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface-100)] p-1.5"
               >
-                Tất cả (12)
-              </button>
-              {CLUSTERS.map((cluster) => (
                 <button
-                  key={cluster.id}
                   type="button"
-                  onClick={() => setSelectedCluster(cluster.id)}
+                  onClick={() => setSelectedCluster('all')}
                   className={`min-h-[38px] cursor-pointer rounded-[9px] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-300 ease-out active:scale-[0.98] sm:text-sm ${
-                    selectedCluster === cluster.id
+                    selectedCluster === 'all'
                       ? 'bg-[var(--primary-900)] text-[var(--surface-50)]'
                       : 'text-[var(--ink-600)] hover:text-[var(--ink-900)]'
                   }`}
                 >
-                  {cluster.roman}
+                  Tất cả (12)
                 </button>
-              ))}
+                {CLUSTERS.map((cluster) => (
+                  <button
+                    key={cluster.id}
+                    type="button"
+                    onClick={() => setSelectedCluster(cluster.id)}
+                    className={`min-h-[38px] cursor-pointer rounded-[9px] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-300 ease-out active:scale-[0.98] sm:text-sm ${
+                      selectedCluster === cluster.id
+                        ? 'bg-[var(--primary-900)] text-[var(--surface-50)]'
+                        : 'text-[var(--ink-600)] hover:text-[var(--ink-900)]'
+                    }`}
+                  >
+                    {cluster.roman}
+                  </button>
+                ))}
+              </div>
+
+              <QrDocxDownloadButton tooltipAlign="right" />
             </div>
           </div>
         </section>
