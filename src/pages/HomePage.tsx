@@ -129,7 +129,6 @@ export function HomePage({
                 type="button"
                 onClick={handleExportHeroQrDocx}
                 disabled={isExportingHeroQr}
-                title="Tải phiếu mã QR 12 trạm (.docx)"
                 aria-label="Tải phiếu mã QR 12 trạm (.docx)"
                 className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9962E]/60 bg-[#0B3D3A]/85 text-[#E6C166] shadow-sm backdrop-blur-sm transition-all duration-200 hover:scale-[1.08] hover:border-[#C9962E] hover:bg-[#0B3D3A] hover:text-[#F6EBCB] hover:shadow-[0_6px_18px_rgba(11,61,58,0.45)] active:scale-[0.96] disabled:cursor-wait disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E] sm:h-11 sm:w-11"
               >
@@ -174,13 +173,29 @@ export function HomePage({
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
-                <a
-                  href="#/ho-chieu"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[#FBF8F1]/45 bg-[#0B3D3A]/40 px-6 py-3 text-sm font-semibold whitespace-nowrap text-[#FBF8F1] backdrop-blur-sm transition-all duration-300 ease-out hover:bg-[#FBF8F1]/12 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E] sm:text-base"
-                >
-                  <Stamp className="h-4 w-4 text-[#F6EBCB]" aria-hidden="true" />
-                  <span>Mở Hộ chiếu</span>
-                </a>
+                <div className="group/passport relative inline-flex">
+                  <a
+                    href="#/ho-chieu"
+                    aria-label={`Mở Hộ chiếu — Hộ chiếu của bạn (${progress.stampedCount}/${totalStations} trạm)`}
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[#FBF8F1]/45 bg-[#0B3D3A]/40 px-6 py-3 text-sm font-semibold whitespace-nowrap text-[#FBF8F1] backdrop-blur-sm transition-all duration-300 ease-out hover:bg-[#FBF8F1]/12 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E] sm:text-base"
+                  >
+                    <Stamp className="h-4 w-4 text-[#F6EBCB]" aria-hidden="true" />
+                    <span>Mở Hộ chiếu</span>
+                  </a>
+
+                  <div
+                    role="tooltip"
+                    className="pointer-events-none absolute top-full left-0 z-30 mt-2.5 whitespace-nowrap rounded-lg border border-[#C9962E]/60 bg-[#FBF8F1] px-3 py-1.5 text-xs font-semibold text-[#0B3D3A] shadow-[0_8px_20px_rgba(7,43,41,0.32)] opacity-0 translate-y-1 transition-all duration-150 group-hover/passport:opacity-100 group-hover/passport:translate-y-0 group-focus-within/passport:opacity-100 group-focus-within/passport:translate-y-0 sm:left-1/2 sm:-translate-x-1/2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-1.5 left-6 h-2.5 w-2.5 rotate-45 border-t border-l border-[#C9962E]/60 bg-[#FBF8F1] sm:left-1/2 sm:-translate-x-1/2"
+                    />
+                    <span>
+                      Hộ chiếu của bạn ({progress.stampedCount}/{totalStations} trạm)
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
