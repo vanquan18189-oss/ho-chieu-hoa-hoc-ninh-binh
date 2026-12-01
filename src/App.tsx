@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { Navbar, type ActiveRoute } from './components/Navbar';
 import { getStationByCode } from './data/stations';
 import { usePassport } from './hooks/usePassport';
+import { AboutPage } from './pages/AboutPage';
 import { HomePage } from './pages/HomePage';
 import { MapPage } from './pages/MapPage';
+import { NewsPage } from './pages/NewsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PassportPage } from './pages/PassportPage';
 import { StationPage } from './pages/StationPage';
@@ -41,17 +43,15 @@ export default function App() {
 
   let activeRoute: ActiveRoute = 'not-found';
   if (normalized === '#/' || normalized === '#') activeRoute = 'home';
+  else if (normalized === '#/gioi-thieu') activeRoute = 'about';
   else if (normalized === '#/ho-chieu') activeRoute = 'passport';
   else if (normalized === '#/ban-do') activeRoute = 'map';
+  else if (normalized === '#/tin-tuc') activeRoute = 'news';
   else if (matchedStation) activeRoute = 'station';
 
   return (
     <div className="min-h-screen bg-[var(--surface-50)] text-[var(--ink-900)]">
-      <Navbar
-        activeRoute={activeRoute}
-        stampedCount={progress.stampedCount}
-        totalStations={totalStations}
-      />
+      <Navbar activeRoute={activeRoute} />
       <main>
         <div key={normalized} className="animate-page-enter">
           {activeRoute === 'home' && (
@@ -81,7 +81,9 @@ export default function App() {
               onResetPassport={resetPassport}
             />
           )}
-          {activeRoute === 'map' && <MapPage />}
+          {activeRoute === 'about' && <AboutPage />}
+          {activeRoute === 'map' && <MapPage getStationRecord={getStationRecord} />}
+          {activeRoute === 'news' && <NewsPage />}
           {activeRoute === 'not-found' && <NotFoundPage invalidPath={hash} />}
         </div>
       </main>

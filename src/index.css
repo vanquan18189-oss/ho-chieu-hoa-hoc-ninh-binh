@@ -275,6 +275,45 @@
   animation-play-state: paused !important;
 }
 
+/* Hero Floating Shortcut Buttons: GPU-composited vertical bobbing wave */
+@keyframes hero-float-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-4px);
+  }
+  75% {
+    transform: translateY(4px);
+  }
+}
+
+.hero-float-btn {
+  animation: hero-float-bob 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-float-btn:hover,
+.hero-float-btn:focus-within {
+  animation-play-state: paused;
+}
+
+.hero-float-delay-0 {
+  animation-delay: 0s;
+}
+
+.hero-float-delay-1 {
+  animation-delay: 0.25s;
+}
+
+.hero-float-delay-2 {
+  animation-delay: 0.5s;
+}
+
+.hero-float-delay-3 {
+  animation-delay: 0.75s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -283,6 +322,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .hero-float-btn {
+    animation: none !important;
+    transform: none !important;
   }
   .hero-ken-burns-active,
   .hero-ken-burns-infinite {

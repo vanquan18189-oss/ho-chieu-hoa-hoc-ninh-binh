@@ -14,6 +14,7 @@ import {
   VerticalAlign,
   WidthType,
 } from 'docx';
+import { saveAs } from 'file-saver';
 import QRCode from 'qrcode';
 import { CLUSTERS, STATIONS } from '../data/stations';
 
@@ -43,18 +44,18 @@ export async function exportAllStationsQrDocx(): Promise<void> {
   const cellMargins = {
     top: 120,
     bottom: 120,
-    left: 140,
-    right: 140,
+    left: 120,
+    right: 120,
   };
 
   const headerRow = new TableRow({
     tableHeader: true,
     children: [
-      { label: 'Mã trạm', width: 12 },
-      { label: 'Cụm chuyên đề', width: 18 },
-      { label: 'Tên trạm & Địa danh', width: 28 },
-      { label: 'Mã QR quét', width: 18 },
-      { label: 'Đường dẫn liên kết', width: 24 },
+      { label: 'STT', width: 8 },
+      { label: 'Tên trạm & Cụm', width: 25 },
+      { label: 'Địa danh', width: 22 },
+      { label: 'Đường dẫn trực tiếp', width: 24 },
+      { label: 'Mã QR của trạm', width: 21 },
     ].map(
       (col) =>
         new TableCell({
@@ -86,7 +87,7 @@ export async function exportAllStationsQrDocx(): Promise<void> {
       const stationUrl = `${baseUrl}#/tram/${station.code}`;
       const cluster = CLUSTERS.find((c) => c.id === station.clusterId);
       const qrDataUrl = await QRCode.toDataURL(stationUrl, {
-        width: 300,
+        width: 320,
         margin: 2,
         errorCorrectionLevel: 'M',
         color: {
@@ -100,9 +101,9 @@ export async function exportAllStationsQrDocx(): Promise<void> {
       return new TableRow({
         cantSplit: true,
         children: [
-          // Col 1: Mã trạm
+          // Col 1: STT
           new TableCell({
-            width: { size: 12, type: WidthType.PERCENTAGE },
+            width: { size: 8, type: WidthType.PERCENTAGE },
             shading: { fill: rowFill, type: ShadingType.CLEAR, color: 'auto' },
             verticalAlign: VerticalAlign.CENTER,
             margins: cellMargins,
@@ -112,7 +113,7 @@ export async function exportAllStationsQrDocx(): Promise<void> {
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: `QR ${station.code}`,
+                    text: station.code,
                     bold: true,
                     size: 22,
                     color: '0B3D3A',
@@ -123,9 +124,9 @@ export async function exportAllStationsQrDocx(): Promise<void> {
             ],
           }),
 
-          // Col 2: Cụm chuyên đề
+          // Col 2: Tên trạm & Cụm
           new TableCell({
-            width: { size: 18, type: WidthType.PERCENTAGE },
+            width: { size: 25, type: WidthType.PERCENTAGE },
             shading: { fill: rowFill, type: ShadingType.CLEAR, color: 'auto' },
             verticalAlign: VerticalAlign.CENTER,
             margins: cellMargins,
@@ -134,9 +135,9 @@ export async function exportAllStationsQrDocx(): Promise<void> {
               new Paragraph({
                 children: [
                   new TextRun({
-                    text: cluster ? `${cluster.roman}` : '',
+                    text: cluster ? `${cluster.roman} · ${cluster.name}` : '',
                     bold: true,
-                    size: 19,
+                    size: 17,
                     color: '8A6414',
                     font: 'Segoe UI',
                   }),
@@ -146,42 +147,10 @@ export async function exportAllStationsQrDocx(): Promise<void> {
                 spacing: { before: 40 },
                 children: [
                   new TextRun({
-                    text: cluster ? cluster.name : '',
-                    size: 18,
-                    color: '4A5B60',
-                    font: 'Segoe UI',
-                  }),
-                ],
-              }),
-            ],
-          }),
-
-          // Col 3: Tên trạm & Địa danh
-          new TableCell({
-            width: { size: 28, type: WidthType.PERCENTAGE },
-            shading: { fill: rowFill, type: ShadingType.CLEAR, color: 'auto' },
-            verticalAlign: VerticalAlign.CENTER,
-            margins: cellMargins,
-            borders: cellBorders,
-            children: [
-              new Paragraph({
-                children: [
-                  new TextRun({
-                    text: station.title,
+                    text: `Trạm ${station.code}: ${station.title}`,
                     bold: true,
                     size: 20,
                     color: '0B3D3A',
-                    font: 'Segoe UI',
-                  }),
-                ],
-              }),
-              new Paragraph({
-                spacing: { before: 40 },
-                children: [
-                  new TextRun({
-                    text: station.address,
-                    size: 18,
-                    color: '4A5B60',
                     font: 'Segoe UI',
                   }),
                 ],
@@ -201,31 +170,28 @@ export async function exportAllStationsQrDocx(): Promise<void> {
             ],
           }),
 
-          // Col 4: Mã QR quét
+          // Col 3: Địa danh
           new TableCell({
-            width: { size: 18, type: WidthType.PERCENTAGE },
-            shading: { fill: 'FFFFFF', type: ShadingType.CLEAR, color: 'auto' },
+            width: { size: 22, type: WidthType.PERCENTAGE },
+            shading: { fill: rowFill, type: ShadingType.CLEAR, color: 'auto' },
             verticalAlign: VerticalAlign.CENTER,
             margins: cellMargins,
             borders: cellBorders,
             children: [
               new Paragraph({
-                alignment: AlignmentType.CENTER,
                 children: [
-                  new ImageRun({
-                    data: qrBytes,
-                    transformation: {
-                      width: 92,
-                      height: 92,
-                    },
-                    type: 'png',
+                  new TextRun({
+                    text: station.address,
+                    size: 18,
+                    color: '17262B',
+                    font: 'Segoe UI',
                   }),
                 ],
               }),
             ],
           }),
 
-          // Col 5: Đường dẫn liên kết
+          // Col 4: Đường dẫn trực tiếp
           new TableCell({
             width: { size: 24, type: WidthType.PERCENTAGE },
             shading: { fill: rowFill, type: ShadingType.CLEAR, color: 'auto' },
@@ -246,6 +212,30 @@ export async function exportAllStationsQrDocx(): Promise<void> {
                         font: 'Consolas',
                       }),
                     ],
+                  }),
+                ],
+              }),
+            ],
+          }),
+
+          // Col 5: Mã QR của trạm (~110x110px)
+          new TableCell({
+            width: { size: 21, type: WidthType.PERCENTAGE },
+            shading: { fill: 'FFFFFF', type: ShadingType.CLEAR, color: 'auto' },
+            verticalAlign: VerticalAlign.CENTER,
+            margins: cellMargins,
+            borders: cellBorders,
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new ImageRun({
+                    data: qrBytes,
+                    transformation: {
+                      width: 110,
+                      height: 110,
+                    },
+                    type: 'png',
                   }),
                 ],
               }),
@@ -272,12 +262,12 @@ export async function exportAllStationsQrDocx(): Promise<void> {
         children: [
           new Paragraph({
             alignment: AlignmentType.CENTER,
-            spacing: { after: 80 },
+            spacing: { after: 100 },
             children: [
               new TextRun({
-                text: 'HỘ CHIẾU DU LỊCH HÓA HỌC TỈNH NINH BÌNH',
+                text: 'PHIẾU DANH MỤC TRẠM TRẢI NGHIỆM KÈM MÃ QR – HỘ CHIẾU DU LỊCH HÓA HỌC TỈNH NINH BÌNH',
                 bold: true,
-                size: 30,
+                size: 26,
                 color: '0B3D3A',
                 font: 'Segoe UI',
               }),
@@ -288,8 +278,8 @@ export async function exportAllStationsQrDocx(): Promise<void> {
             spacing: { after: 220 },
             children: [
               new TextRun({
-                text: 'Phiếu mã QR 12 trạm khám phá (3 cụm chuyên đề · Khám phá di sản – Giải mã hóa học)',
-                size: 20,
+                text: 'Tổng hợp 12 trạm thuộc 3 cụm chuyên đề · Quét mã QR bằng điện thoại để mở trực tiếp nội dung khám phá từng trạm',
+                size: 19,
                 color: '8A6414',
                 font: 'Segoe UI',
               }),
@@ -305,12 +295,5 @@ export async function exportAllStationsQrDocx(): Promise<void> {
   });
 
   const blob = await Packer.toBlob(doc);
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = 'Phieu-ma-QR-12-tram-Ninh-Binh.docx';
-  document.body.appendChild(anchor);
-  anchor.click();
-  document.body.removeChild(anchor);
-  URL.revokeObjectURL(url);
+  saveAs(blob, 'Phieu-ma-QR-12-tram-Ninh-Binh.docx');
 }

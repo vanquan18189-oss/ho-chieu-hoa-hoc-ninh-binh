@@ -39,7 +39,7 @@ export function QrDocxDownloadButton({
         disabled={isExporting}
         aria-label="Tải phiếu mã QR 12 trạm (.docx)"
         title="Tải phiếu mã QR 12 trạm (.docx)"
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[12px] border border-[#E3DAC3] bg-[#FBF8F1] text-[#0B3D3A] shadow-xs transition-all duration-200 hover:border-[#C9962E] hover:bg-[#F3EDDD] active:scale-[0.95] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E]"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[12px] border border-[#C9962E] bg-[#FBF8F1] text-[#0B3D3A] shadow-xs transition-all duration-200 hover:bg-[#F3EDDD] hover:border-[#8A6414] active:scale-[0.95] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E]"
       >
         {isExporting ? (
           <Loader2 className="h-4 w-4 animate-spin text-[#0B3D3A]" aria-hidden="true" />

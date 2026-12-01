@@ -44,7 +44,7 @@ export const STATIONS: Station[] = [
     subtitle: 'Khoáng vật, SiO₂',
     address: 'Khu vực Núi Ngăm, tỉnh Ninh Bình',
     tagline: 'Mỗi viên đá là một kho tàng tri thức hóa học, lưu giữ những dấu ấn của thiên nhiên qua thời gian.',
-    coverImage: 'artwork:01',
+    coverImage: '/images/tram-01-nui-ngam.jpg',
     intro: 'Nằm trên vùng đất Vụ Bản giàu truyền thống văn hóa, khu du lịch sinh thái Núi Ngăm sở hữu cảnh quan thiên nhiên đặc sắc với những sườn đồi xanh mát, rừng thông và dòng sông Sắt uốn lượn dưới chân núi. Với diện tích khoảng 15 ha, nơi đây là điểm đến kết hợp giữa du lịch sinh thái, nghỉ dưỡng, giáo dục trải nghiệm và khám phá văn hóa tâm linh. Núi Ngăm nằm gần quần thể di tích Phủ Dầy, gắn với các công trình tín ngưỡng như đền thờ Công chúa Xuân Hoa, đền Quan Lớn và Miếu Sơn Thần. Bên cạnh giá trị du lịch, cảnh quan đồi núi, đất đá và hệ sinh thái tại Núi Ngăm còn tạo điều kiện thuận lợi để tổ chức các hoạt động học tập ngoài trời, tìm hiểu địa chất, khoáng vật, quá trình phong hóa và bảo vệ môi trường tự nhiên.',
     stemValue: 'Từ việc quan sát đất, đá và các mẫu khoáng vật, học sinh có thể vận dụng kiến thức hóa học để tìm hiểu thành phần, cấu trúc, tính chất và ứng dụng của vật chất trong tự nhiên. Trong đó, silicon dioxide (SiO₂) được lựa chọn làm chất tiêu biểu để khám phá mối liên hệ giữa cấu tạo hóa học và tính chất của khoáng vật.',
     discoveryQuestion: 'Vì sao khoáng vật chứa SiO₂ lại có độ cứng cao và bền vững trước phong hóa tự nhiên?',
@@ -153,7 +153,7 @@ export const STATIONS: Station[] = [
     subtitle: 'CaCO₃',
     address: 'Quần thể danh thắng Tràng An, tỉnh Ninh Bình',
     tagline: 'Hóa học kiến tạo kỳ quan – Thiên nhiên lưu giữ di sản.',
-    coverImage: 'artwork:02',
+    coverImage: '/images/tram-02-trang-an.jpg',
     intro: 'Quần thể danh thắng Tràng An là di sản hỗn hợp văn hóa và thiên nhiên thế giới đầu tiên của Việt Nam và Đông Nam Á, được UNESCO công nhận ngày 25/6/2014. Tràng An nổi tiếng với hệ thống núi đá vôi hùng vĩ, những thung lũng ngập nước, hang động xuyên thủy và hệ sinh thái rừng nhiệt đới phong phú. Trải qua khoảng 5 triệu năm phát triển địa mạo, các quá trình hòa tan, phong hóa và xâm thực đã tạo nên cảnh quan karst đặc sắc. Quần thể di sản bao gồm ba khu vực chính: Cố đô Hoa Lư, khu danh thắng Tràng An – Tam Cốc – Bích Động và rừng đặc dụng Hoa Lư. Các di tích khảo cổ trong hang động còn ghi nhận dấu tích cư trú và thích nghi với môi trường của con người trong hơn 30.000 năm.',
     stemValue: 'Tràng An được ví như một phòng thí nghiệm hóa học khổng lồ của thiên nhiên. Những dãy núi đá vôi, hang động và hệ thống thạch nhũ là minh chứng sinh động cho các quá trình biến đổi vật chất diễn ra trong tự nhiên. Thông qua hành trình khám phá Tràng An, học sinh có thể vận dụng kiến thức về muối carbonate, phản ứng acid – muối, cân bằng hóa học và sự chuyển dịch cân bằng để giải thích quá trình hình thành cảnh quan địa chất độc đáo này.',
     discoveryQuestion: 'Vì sao nước mưa có thể chạm khắc nên hàng loạt hang động xuyên thủy và thạch nhũ kỳ vĩ trong lòng núi đá vôi Tràng An?',
@@ -266,7 +266,7 @@ export const STATIONS: Station[] = [
     subtitle: 'H₂O, pH, ion hòa tan',
     address: 'Quần thể du lịch Tam Chúc, tỉnh Ninh Bình',
     tagline: 'Hiểu từng giọt nước – Gìn giữ vẻ đẹp thiên nhiên.',
-    coverImage: 'artwork:03',
+    coverImage: '/images/tram-03-tam-chuc.png',
     intro:
       'Quần thể du lịch Tam Chúc là một điểm đến văn hóa, tâm linh và sinh thái nổi bật của tỉnh Ninh Bình. Nơi đây sở hữu cảnh quan thiên nhiên hài hòa giữa núi đá vôi, hồ nước rộng lớn, thảm thực vật và các công trình kiến trúc Phật giáo.\n\nĐiểm nhấn của quần thể là hồ Tam Chúc với sáu ngọn núi nhỏ nhô lên giữa mặt nước, gắn với truyền thuyết dân gian Tiền Lục Nhạc – Hậu Thất Tinh. Mặt hồ xanh rộng, những dãy núi bao quanh và hệ sinh thái tự nhiên tạo nên không gian cảnh quan đặc sắc.\n\nKhông chỉ có giá trị về văn hóa, lịch sử và du lịch, Tam Chúc còn là địa điểm phù hợp để tổ chức các hoạt động giáo dục trải nghiệm liên quan đến hóa học nước, địa chất, hệ sinh thái thủy sinh và bảo vệ môi trường.',
     stemValue:
@@ -402,7 +402,7 @@ export const STATIONS: Station[] = [
     subtitle: 'Cu, hợp kim đồng',
     address: 'Làng nghề đúc đồng Tống Xá, tỉnh Ninh Bình',
     tagline: 'Hiểu bản chất kim loại – Khám phá bí mật hợp kim – Gìn giữ tinh hoa làng nghề Việt.',
-    coverImage: 'artwork:04',
+    coverImage: '/images/tram04-duc-dong-tong-xa.jpg',
     intro:
       'Làng nghề đúc đồng Tống Xá thuộc vùng Ý Yên, Nam Định trước đây, nay thuộc tỉnh Ninh Bình. Đây là một trong những làng nghề đúc kim loại truyền thống lâu đời của vùng đồng bằng Bắc Bộ.\n\nTrải qua nhiều thế hệ, các nghệ nhân đã tích lũy kinh nghiệm lựa chọn nguyên liệu, phối trộn hợp kim, tạo khuôn, nấu chảy kim loại, rót khuôn và hoàn thiện sản phẩm.\n\nCác sản phẩm tiêu biểu gồm:\n• Tượng đồng, chuông đồng, trống đồng.\n• Đỉnh đồng, lư hương và đồ thờ mỹ nghệ.\n• Các công trình tượng đài và sản phẩm trang trí.\n• Chi tiết kim loại phục vụ sản xuất và đời sống.\n\nĐằng sau mỗi sản phẩm đúc đồng là sự kết hợp giữa kỹ thuật truyền thống và các nguyên lý khoa học về cấu tạo kim loại, thành phần hợp kim, sự chuyển thể và phản ứng oxi hóa – khử.',
     stemValue:
@@ -530,7 +530,7 @@ export const STATIONS: Station[] = [
     subtitle: 'Protein',
     address: 'Làng nghề ươm tơ Cổ Chất, xã Ninh Giang, tỉnh Ninh Bình',
     tagline: 'Hiểu cấu trúc protein – Khám phá bí mật sợi tơ – Gìn giữ tinh hoa làng nghề Việt.',
-    coverImage: 'artwork:05',
+    coverImage: '/images/tram05-lua-co-chat.jpg',
     intro:
       'Làng Cổ Chất thuộc xã Ninh Giang, tỉnh Ninh Bình. Đây là làng nghề ươm tơ truyền thống nổi tiếng của vùng đồng bằng Bắc Bộ, nằm bên dòng sông Ninh Cơ.\n\nQua nhiều thế hệ, người dân Cổ Chất đã gìn giữ nghề ươm tơ, biến những chiếc kén tằm nhỏ bé thành những sợi tơ óng ả, mềm mại, có giá trị kinh tế và văn hóa.\n\nĐiểm đặc biệt của làng nghề Cổ Chất là những bó tơ vàng, tơ trắng được phơi dưới ánh nắng, tạo nên một không gian làng nghề mang vẻ đẹp riêng của vùng quê Bắc Bộ.',
     stemValue:
@@ -660,7 +660,7 @@ export const STATIONS: Station[] = [
     subtitle: 'Cellulose',
     address: 'Làng nghề cói Kim Sơn, tỉnh Ninh Bình',
     tagline: 'Từ phân tử cellulose đến sản phẩm thủ công xanh.',
-    coverImage: 'artwork:06',
+    coverImage: '/assets/aistudio/tram06-thu-hoach-coi_96972659.jpg',
     intro:
       'Kim Sơn là vùng đất ven biển của tỉnh Ninh Bình, được hình thành và mở rộng qua quá trình bồi tụ phù sa, quai đê, lấn biển. Điều kiện đất đai và môi trường vùng ven biển thuận lợi cho sự phát triển của nghề trồng và chế biến cói.\n\nQua nhiều thế hệ, người dân Kim Sơn đã biến cây cói thành những sản phẩm thủ công có giá trị kinh tế, văn hóa và thẩm mỹ. Nghề cói không chỉ tạo sinh kế cho người dân mà còn góp phần phát triển du lịch làng nghề và xu hướng sử dụng vật liệu có nguồn gốc tự nhiên.',
     stemValue:
@@ -810,7 +810,7 @@ export const STATIONS: Station[] = [
     address: 'Vùng đồng bằng sông Hồng, tỉnh Ninh Bình (gạo tám thơm Hải Hậu, gạo nếp, gạo tẻ)',
     tagline:
       'Hiểu bản chất tinh bột – Trân trọng từng hạt gạo – Gìn giữ giá trị quê hương – Hướng tới nền nông nghiệp xanh và bền vững.',
-    coverImage: 'artwork:07',
+    coverImage: '/images/tram-07-dong-bang-song-hong.jpg',
     intro:
       'Ninh Bình nằm trong vùng đồng bằng sông Hồng, có điều kiện đất đai, khí hậu và nguồn nước thuận lợi cho sản xuất lúa gạo. Nghề trồng lúa nước từ lâu gắn liền với đời sống, văn hóa và sinh kế của người dân. Tiêu biểu là gạo tám thơm Hải Hậu, gạo nếp, gạo tẻ và các sản phẩm như bánh cuốn, bánh đa, bún, phở, bánh chưng.\n\nTrong 100 g gạo trắng chưa nấu, thành phần minh họa gồm khoảng 80 g carbohydrate (chủ yếu là tinh bột), 12 g nước, 7 g protein và 1 g lipid cùng các thành phần khác (số liệu làm tròn, thay đổi theo giống và độ ẩm). Tinh bột là chất rắn, thường màu trắng, không tan trong nước lạnh; khi đun nóng với nước, hạt tinh bột trương nở và tạo hồ.',
     stemValue:
@@ -950,7 +950,7 @@ export const STATIONS: Station[] = [
     subtitle: 'NaCl, mạng tinh thể ion',
     address: 'Vùng ven biển (như cánh đồng muối Bạch Long, tỉnh Ninh Bình)',
     tagline: 'Từ giọt nước biển mặn mòi đến tinh thể muối trắng tinh khiết.',
-    coverImage: 'artwork:08',
+    coverImage: '/assets/aistudio/muoi_8a470e50.jpg',
     intro:
       'Nghề làm muối là nét văn hóa lao động đặc trưng của cư dân ven biển. Tại nhiều vùng miền Bắc, diêm dân sử dụng phương pháp phơi cát để tăng nồng độ muối trong nước biển. Nước chạt được đưa lên sân kết tinh; dưới tác dụng của nắng và gió, nước bay hơi, tạo tinh thể muối trắng.\n\nTrong tinh thể sodium chloride (NaCl), các ion Na⁺ và Cl⁻ sắp xếp xen kẽ đều đặn trong mạng tinh thể lập phương nhờ lực hút tĩnh điện mạnh (liên kết ion), mỗi ion có 6 ion trái dấu gần nhất bao quanh (số phối trí 6 : 6).',
     stemValue:
@@ -1083,7 +1083,7 @@ export const STATIONS: Station[] = [
     address: 'Vùng ven biển (nghề làm nước mắm truyền thống)',
     tagline:
       'Từ cá và muối biển, enzyme góp phần tạo nên hương vị truyền thống – hóa học hiện diện trong từng giọt nước mắm.',
-    coverImage: 'artwork:09',
+    coverImage: '/images/tram09-nuoc-mam-truyen-thong.jpg',
     intro:
       'Nghề làm nước mắm gắn với đời sống cư dân ven biển. Cá được trộn với muối, ủ chượp trong thời gian thích hợp rồi thu dịch mắm, lọc và hoàn thiện sản phẩm.\n\nTrong quá trình ủ, enzyme có sẵn trong cá và enzyme của một số vi sinh vật thích nghi với môi trường mặn góp phần phân giải protein, tạo nên vị và hương đặc trưng. Protein là hợp chất cao phân tử gồm các gốc α-amino acid liên kết qua liên kết peptide (–CO–NH–), công thức chung của nhiều α-amino acid là H₂N–CH(R)–COOH.',
     stemValue:
@@ -1227,7 +1227,7 @@ export const STATIONS: Station[] = [
     address:
       'Vườn quốc gia Xuân Thủy, vùng cửa sông Hồng (Khu Ramsar đầu tiên của Việt Nam và Đông Nam Á, công nhận năm 1989)',
     tagline: 'Hiểu hóa học – Bảo vệ rừng xanh – Gìn giữ sự sống!',
-    coverImage: 'artwork:10',
+    coverImage: '/images/hero-bien-giao-thuy.png',
     intro:
       'Vườn quốc gia Xuân Thủy nằm ở vùng cửa sông Hồng đổ ra biển. Năm 1989, khu vực được công nhận là khu Ramsar đầu tiên của Việt Nam và Đông Nam Á.\n\nRễ cây và bùn trầm tích giúp giữ chất lơ lửng, hấp phụ một số chất ô nhiễm và tạo môi trường cho vi sinh vật chuyển hóa chất hữu cơ.',
     stemValue:
@@ -1443,7 +1443,7 @@ export const STATIONS: Station[] = [
       'Vườn quốc gia Cúc Phương (giáp ranh Ninh Bình – Thanh Hóa – Hòa Bình)',
     tagline:
       'Mỗi chiếc lá là một nhà máy hóa học xanh. Bảo vệ rừng hôm nay là bảo vệ sự sống ngày mai.',
-    coverImage: 'artwork:11',
+    coverImage: '/images/hero-cuc-phuong.png',
     intro:
       'Cúc Phương nổi tiếng với rừng nguyên sinh, cây cổ thụ, hang động và nhiều loài động, thực vật quý hiếm.\n\nRừng có vai trò quan trọng trong chu trình carbon. Thực vật sử dụng ánh sáng để chuyển hóa CO₂ và nước thành chất hữu cơ, giải phóng oxygen.',
     stemValue:
@@ -1658,7 +1658,7 @@ export const STATIONS: Station[] = [
     address: 'Làng nghề gốm Bồ Bát, tỉnh Ninh Bình',
     tagline:
       'Đất mang trong mình bí mật của khoáng vật. Lửa đánh thức sức mạnh của hóa học. Bàn tay nghệ nhân biến những điều bình dị thành di sản.',
-    coverImage: 'artwork:12',
+    coverImage: '/images/tram12-san-pham-gom-bo-bat.jpg',
     intro:
       'Gốm Bồ Bát là làng nghề lâu đời của Ninh Bình, có mối liên hệ lịch sử với nghề gốm Bát Tràng theo các tư liệu về làng nghề. Nghề từng mai một và được khôi phục, kết hợp kỹ thuật truyền thống với công nghệ hiện đại.\n\nMỗi sản phẩm chứa đựng các quá trình bay hơi nước, biến đổi khoáng vật và hình thành cấu trúc vật liệu mới.',
     stemValue:

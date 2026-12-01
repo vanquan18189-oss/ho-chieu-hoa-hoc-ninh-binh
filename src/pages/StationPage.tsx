@@ -299,15 +299,6 @@ export function StationPage({
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Quay lại Trang chủ</span>
         </a>
-
-        <button
-          type="button"
-          onClick={() => setIsQrModalOpen(true)}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[12px] bg-[#C9962E] px-4 py-2 text-sm font-bold text-[#0B3D3A] shadow-sm transition-all duration-300 ease-out hover:bg-[#d6a339] hover:shadow-[0_8px_20px_rgba(201,150,46,0.35)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-900)]"
-        >
-          <QrCode className="h-4 w-4" aria-hidden="true" />
-          <span>Xem mã QR trạm</span>
-        </button>
       </div>
 
       {/* HEADER: Cover Artwork, Cluster Badge, QR Code, Station Title, Tagline */}
@@ -317,14 +308,20 @@ export function StationPage({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B3D3A]/85 via-[#0B3D3A]/20 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B3D3A]/90 via-[#0B3D3A]/35 to-[#0B3D3A]/20"
           />
 
           <div className="absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2 sm:inset-x-6 sm:top-5">
-            <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#0B3D3A]/90 px-3 py-1.5 text-xs md:text-[13px] font-semibold tracking-wide text-[#FBF8F1] tabular-nums backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={() => setIsQrModalOpen(true)}
+              title="Xem và tải mã QR trạm"
+              aria-label={`Xem và tải mã QR trạm ${station.code}`}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-[#C9962E]/40 bg-[#0B3D3A]/90 px-3 py-1.5 text-xs md:text-[13px] font-semibold tracking-wide text-[#FBF8F1] tabular-nums backdrop-blur-sm transition-all duration-200 hover:scale-[1.03] hover:border-[#C9962E] hover:bg-[#0B3D3A] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E]"
+            >
               <QrCode className="h-3.5 w-3.5 text-[#C9962E]" aria-hidden="true" />
               <span>QR {station.code}</span>
-            </span>
+            </button>
 
             {record.stamped ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E4F4EA] px-3 py-1 text-xs md:text-[13px] font-semibold text-[#2E8B57]">
@@ -1391,6 +1388,7 @@ export function StationPage({
         stationCode={station.code}
         stationTitle={station.title}
         stationAddress={station.address}
+        clusterLabel={cluster ? `${cluster.roman} · ${cluster.name}` : undefined}
       />
 
       {/* Lightbox phóng to ảnh Infographic toàn màn hình */}

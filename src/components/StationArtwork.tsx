@@ -194,7 +194,7 @@ export function StationArtwork({ station, className = '' }: StationArtworkProps)
           alt={`${station.title} - ${station.subtitle}`}
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
         />
       </div>
     );
