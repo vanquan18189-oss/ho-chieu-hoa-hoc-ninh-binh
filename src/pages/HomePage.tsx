@@ -70,7 +70,7 @@ export function HomePage({
   };
 
   return (
-    <div className="pb-20 md:pb-0">
+    <div className="pb-4 md:pb-0">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-[var(--primary-900)] text-[var(--surface-50)]">
         {!heroImageFailed && (
@@ -118,11 +118,11 @@ export function HomePage({
           <rect width="100%" height="100%" fill="url(#hero-hex-heritage)" />
         </svg>
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-[72px] pb-12 sm:px-6 sm:pt-20 sm:pb-14 lg:px-8 lg:pt-[88px] lg:pb-16">
+        <div className="relative mx-auto max-w-7xl px-4 pt-4 pb-10 sm:px-6 sm:pt-20 sm:pb-14 lg:px-8 lg:pt-[88px] lg:pb-16">
           {/* Nút biểu tượng nổi tải phiếu mã QR ở góc trên bên phải hero */}
           <div
             aria-label="Tải phiếu mã QR"
-            className="absolute top-4 right-4 z-20 sm:top-5 sm:right-6 lg:top-6 lg:right-8"
+            className="relative z-20 mb-2 flex justify-end sm:absolute sm:top-5 sm:right-6 sm:mb-0 lg:top-6 lg:right-8"
           >
             <div className="hero-float-btn hero-float-delay-0 group/heroqr relative">
               <button
@@ -163,33 +163,33 @@ export function HomePage({
                 trên địa bàn tỉnh Ninh Bình qua lăng kính khoa học hóa học hiện đại.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
                 <button
                   type="button"
                   onClick={handleStartJourney}
-                  className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-[#C9962E] px-6 py-3 text-sm font-bold whitespace-nowrap text-[#0B3D3A] shadow-sm transition-all duration-300 ease-out hover:bg-[#d8a53d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBF8F1] sm:text-base"
+                  className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-[#C9962E] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[#0B3D3A] shadow-sm transition-all duration-300 ease-out hover:bg-[#d8a53d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBF8F1] sm:px-4 sm:py-2.5 sm:text-sm"
                 >
                   <span>Bắt đầu hành trình</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
 
                 <div className="group/passport relative inline-flex">
                   <a
                     href="#/ho-chieu"
                     aria-label={`Mở Hộ chiếu — Hộ chiếu của bạn (${progress.stampedCount}/${totalStations} trạm)`}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[#FBF8F1]/45 bg-[#0B3D3A]/40 px-6 py-3 text-sm font-semibold whitespace-nowrap text-[#FBF8F1] backdrop-blur-sm transition-all duration-300 ease-out hover:bg-[#FBF8F1]/12 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E] sm:text-base"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#FBF8F1]/45 bg-[#0B3D3A]/40 px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#FBF8F1] backdrop-blur-sm transition-all duration-300 ease-out hover:bg-[#FBF8F1]/12 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9962E] sm:px-4 sm:py-2.5 sm:text-sm"
                   >
-                    <Stamp className="h-4 w-4 text-[#F6EBCB]" aria-hidden="true" />
+                    <Stamp className="h-3.5 w-3.5 text-[#F6EBCB]" aria-hidden="true" />
                     <span>Mở Hộ chiếu</span>
                   </a>
 
                   <div
                     role="tooltip"
-                    className="pointer-events-none absolute top-full left-0 z-30 mt-2.5 whitespace-nowrap rounded-lg border border-[#C9962E]/60 bg-[#FBF8F1] px-3 py-1.5 text-xs font-semibold text-[#0B3D3A] shadow-[0_8px_20px_rgba(7,43,41,0.32)] opacity-0 translate-y-1 transition-all duration-150 group-hover/passport:opacity-100 group-hover/passport:translate-y-0 group-focus-within/passport:opacity-100 group-focus-within/passport:translate-y-0 sm:left-1/2 sm:-translate-x-1/2"
+                    className="pointer-events-none absolute top-full left-1/2 z-30 mt-2.5 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#C9962E]/60 bg-[#FBF8F1] px-3 py-1.5 text-xs font-semibold text-[#0B3D3A] shadow-[0_8px_20px_rgba(7,43,41,0.32)] opacity-0 translate-y-1 transition-all duration-150 group-hover/passport:opacity-100 group-hover/passport:translate-y-0 group-focus-within/passport:opacity-100 group-focus-within/passport:translate-y-0"
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute -top-1.5 left-6 h-2.5 w-2.5 rotate-45 border-t border-l border-[#C9962E]/60 bg-[#FBF8F1] sm:left-1/2 sm:-translate-x-1/2"
+                      className="absolute -top-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border-t border-l border-[#C9962E]/60 bg-[#FBF8F1]"
                     />
                     <span>
                       Hộ chiếu của bạn ({progress.stampedCount}/{totalStations} trạm)
