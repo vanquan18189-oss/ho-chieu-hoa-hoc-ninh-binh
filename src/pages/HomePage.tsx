@@ -299,11 +299,11 @@ export function HomePage({
                 }`}
               >
                 {/* Cluster Header */}
-                <div className="flex flex-col gap-3 border-b border-[var(--line)] pb-5 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
+                <div className="border-b border-[var(--line)] pb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
                       <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs md:text-[13px] font-semibold tracking-wider uppercase"
+                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] sm:text-[14px] font-semibold tracking-wider uppercase"
                         style={{
                           backgroundColor: cluster.tintColor,
                           color: cluster.accentColor,
@@ -312,22 +312,25 @@ export function HomePage({
                         <Atom className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{cluster.roman}</span>
                       </span>
-                      <span className="text-xs md:text-[13px] font-semibold text-[var(--ink-600)]">
+                      <span className="text-[13px] sm:text-[14px] font-semibold text-[#0B3D3A]">
                         {cluster.subtitle}
                       </span>
                     </div>
 
-                    <h2 className="mt-2 font-display text-[22px] md:text-[28px] font-bold text-[var(--ink-900)]">
-                      {cluster.name}
-                    </h2>
-                    <p className="mt-1.5 max-w-2xl text-[15px] md:text-base leading-relaxed text-[var(--ink-600)]">
-                      {cluster.chemistryFocus}
-                    </p>
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface-50)] px-3 py-1 text-xs font-semibold text-[#0B3D3A] shadow-sm">
+                      <Stamp className="h-3.5 w-3.5 text-[#C9962E]" aria-hidden="true" />
+                      <span>
+                        {clusterStations.filter((s) => getStationRecord(s.id).stamped).length}/
+                        {clusterStations.length} trạm đã đóng dấu
+                      </span>
+                    </div>
                   </div>
 
-                  <p className="shrink-0 text-xs md:text-[13px] font-semibold tabular-nums text-[var(--ink-600)]">
-                    {clusterStations.filter((s) => getStationRecord(s.id).stamped).length}/
-                    {clusterStations.length} trạm đã đóng dấu
+                  <h2 className="mt-2 font-display text-[22px] md:text-[28px] font-bold text-[var(--ink-900)]">
+                    {cluster.name}
+                  </h2>
+                  <p className="mt-1.5 max-w-2xl text-[16px] sm:text-[17px] leading-relaxed text-[#4A4A4A]">
+                    {cluster.chemistryFocus}
                   </p>
                 </div>
 
