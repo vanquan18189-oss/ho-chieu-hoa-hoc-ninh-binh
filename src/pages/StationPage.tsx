@@ -57,8 +57,18 @@ function resolveVideoState(videoUrl?: string): VideoState {
   }
 
   const trimmed = videoUrl.trim();
+
+  // Google Drive file embed support
+  const gdriveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if (gdriveMatch && gdriveMatch[1]) {
+    return {
+      mode: 'youtube',
+      embedUrl: `https://drive.google.com/file/d/${gdriveMatch[1]}/preview`,
+    };
+  }
+
   const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+    /(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/|youtube(?:-nocookie)?\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
   ];
 
   for (const regex of patterns) {
@@ -66,7 +76,7 @@ function resolveVideoState(videoUrl?: string): VideoState {
     if (match && match[1]) {
       return {
         mode: 'youtube',
-        embedUrl: `https://www.youtube.com/embed/${match[1]}?rel=0`,
+        embedUrl: `https://www.youtube.com/embed/${match[1]}?cc_load_policy=0&iv_load_policy=3&rel=0&hl=en&cc_lang_pref=en`,
       };
     }
   }
@@ -1038,15 +1048,21 @@ export function StationPage({
             </h2>
 
             {videoState.mode === 'youtube' ? (
-              <div className="mt-4 aspect-video w-full overflow-hidden rounded-[12px] border border-[var(--line)] bg-[#0B3D3A]">
+              <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-[12px] border border-[var(--line)] bg-[#0B3D3A]">
                 <iframe
                   src={videoState.embedUrl}
                   title={`Video trải nghiệm ${station.title}`}
                   loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   allowFullScreen
                   className="h-full w-full border-0"
                 />
+                {!videoState.embedUrl.includes('drive.google.com') && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[60px] z-10 pointer-events-auto bg-transparent"
+                  />
+                )}
               </div>
             ) : station.videoScript && station.videoScript.length > 0 ? (
               <div className="mt-4 space-y-3">

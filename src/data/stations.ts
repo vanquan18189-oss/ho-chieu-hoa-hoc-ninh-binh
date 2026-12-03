@@ -188,7 +188,7 @@ export const STATIONS: Station[] = [
     ],
     processSteps: [],
     infographics: [],
-    videoUrl: 'https://www.youtube.com/embed/kxmXeVze_Yc',
+    videoUrl: 'https://www.youtube.com/watch?v=e-YzucCS-dc',
     flashcards: [
       {
         id: '02-fc-1',
@@ -461,7 +461,7 @@ export const STATIONS: Station[] = [
     ],
     processSteps: [],
     infographics: [],
-    videoUrl: 'https://www.youtube.com/embed/RWJ6dxWTDoI',
+    videoUrl: 'https://drive.google.com/file/d/13VaqZLlXpuFeUBugLHKk5EHfBC1mFTAZ/view?usp=drive_link',
     flashcards: [
       {
         id: '04-fc-1',
@@ -1010,7 +1010,7 @@ export const STATIONS: Station[] = [
       },
     ],
     infographics: [],
-    videoUrl: 'https://youtu.be/XjEVwelGE-g',
+    videoUrl: 'https://www.youtube.com/watch?v=PTEhfHhDeSI',
     flashcards: [
       {
         id: '08-fc-1',
@@ -1333,7 +1333,7 @@ export const STATIONS: Station[] = [
     ],
     processSteps: [],
     infographics: [],
-    videoUrl: 'https://www.youtube.com/watch?v=jeDAa8bCRbM',
+    videoUrl: 'https://www.youtube.com/watch?v=4r_0lnvB3mI',
     videoScript: [
       {
         timestamp: '0–10s',
